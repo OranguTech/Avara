@@ -50,14 +50,16 @@ void init() {
         setlocale(LC_NUMERIC, "C");
     #endif
 
-    if (SDL_Init(SDL_INIT_VIDEO) != true) //SDL3
+// SDL3
+    if (SDL_InitSubSystem(SDL_INIT_VIDEO) != true) 
         throw std::runtime_error("Could not initialize SDL!");
 
     setTime(0);
 }
 
 static bool mainloop_active = false;
-int throttle = 0;
+//int throttle = 0;
+int throttle = 1;
 
 void mainloop(int refresh) {
     throttle = refresh;
@@ -100,10 +102,7 @@ void mainloop(int refresh) {
 
         /* Process events once more */
         SDL_PollEvent(&theEvent);
-    //} catch (const std::exception &e) {
-    //    std::cerr << "Caught exception in main loop: " << e.what() << std::endl;
-    //    leave();
-    //}
+
 }
 
 void leave() {
@@ -115,6 +114,8 @@ bool active() {
 }
 
 void shutdown() {
+    SDL_QuitSubSystem(SDL_INIT_AUDIO | SDL_INIT_GAMEPAD);
+    
     SDL_Quit();
 }
 

@@ -18,7 +18,6 @@
 #include <sstream>
 #include <stdint.h>
 #include <nanogui/tabwidget.h>
-#include <SDL3/SDL_oldnames.h>
 using namespace nanogui;
 
 std::vector<Text *> statuses;

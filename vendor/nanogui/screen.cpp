@@ -19,8 +19,6 @@
 #include <iostream>
 #include <algorithm>
 #include <SDL3/SDL.h>
-//#include <SDL3/SDL_syswm.h>
-//SDL3 https://wiki.libsdl.org/SDL3/README-migration#sdl_syswmh
 #if defined(_WIN32)
     #include <windows.h>
 #endif
