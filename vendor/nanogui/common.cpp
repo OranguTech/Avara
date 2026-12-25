@@ -50,9 +50,9 @@ void init() {
         setlocale(LC_NUMERIC, "C");
     #endif
 
-// SDL3
-    if (SDL_InitSubSystem(SDL_INIT_VIDEO) != true) 
-        throw std::runtime_error("Could not initialize SDL!");
+// SDL3 Review:
+    //if (SDL_InitSubSystem(SDL_INIT_VIDEO) != true) 
+    //    throw std::runtime_error("Could not initialize SDL!");
 
     setTime(0);
 }

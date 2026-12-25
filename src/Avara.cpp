@@ -23,6 +23,9 @@
 #ifdef _WIN32
 #include <Windows.h>
 #include <ShellAPI.h>
+
+
+
 typedef enum PROCESS_DPI_AWARENESS {
     PROCESS_DPI_UNAWARE = 0,
     PROCESS_SYSTEM_DPI_AWARE = 1,
@@ -43,10 +46,9 @@ void SetHiDPI() {
     SetProcessDpiAwareness(PROCESS_PER_MONITOR_DPI_AWARE);
 #endif
 }
-
+#include "GitVersion.h" //Todo: Clean up GIT_VERSION usage. 
 #include <SDL3/SDL.h>
-#include <SDL3/SDL_main.h> //SDL3 REVIEW:I *think* this is the main entry point for SDL3. "The file with your main() function should include <SDL3/SDL_main.h>, as that is no longer included in SDL.h."
-#include <nanogui/nanogui.h>
+#include <SDL3/SDL_main.h> //SDL3 REVIEW: https://wiki.libsdl.org/SDL3/README-main-functions
 #include <sstream>
 #include <string>
 
@@ -106,10 +108,16 @@ int main(int argc, char *argv[]) {
     // Allow Windows to run in HiDPI mode.
     SetHiDPI();
 
+    //TODO: 
+    SDL_SetAppMetadata("Avara", GIT_VERSION, "avaraline.avara");
+    SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_COPYRIGHT_STRING, "©1994-2017, Juri Munkki; ©2017 Avaraline");
+    SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_TYPE_STRING, "game");
+    SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_URL_STRING, "https://github.com/avaraline/Avara");
     // Init SDL and nanogui.
     init();
-    SDL_InitSubSystem(SDL_INIT_AUDIO); //SDL3 Requirement.
-    // SDL_LogSetOutputFunction(&NullLogger, NULL);
+    SDL_InitSubSystem(SDL_INIT_EVENTS); //Technically should be implied by SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO)
+    SDL_InitSubSystem(SDL_INIT_VIDEO);  //SDL3 Requirement.
+    SDL_InitSubSystem(SDL_INIT_AUDIO);  //SDL3 Requirement.
 
     // Init Avara stuff.
     InitMatrix();
@@ -182,22 +190,9 @@ int main(int argc, char *argv[]) {
     app->Done();
 
     // Shut it down!!
-    shutdown();
+    shutdown();  
     Logging::CloseLog();
     return 0;
 }
 
-#if defined(__IPHONEOS__) || defined(__TVOS__)
 
-#ifndef SDL_MAIN_HANDLED
-#ifdef main
-#undef main
-#endif
-
-int main(int argc, char *argv[])
-{
-    return SDL_UIKitRunApp(argc, argv, SDL_main);
-}
-#endif /* !SDL_MAIN_HANDLED */
-
-#endif /* __IPHONEOS__ || __TVOS__ */
